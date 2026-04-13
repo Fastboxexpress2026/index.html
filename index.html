@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Байршил сонгох</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <style>
+    body { margin:0; }
+    #map { height: 90vh; }
+    button {
+      width: 100%;
+      height: 10vh;
+      font-size: 18px;
+      background: black;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="map"></div>
+<button onclick="sendLocation()">📍 Байршил сонгох</button>
+
+<script>
+  var map = L.map('map').setView([47.918, 106.917], 13);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(map);
+
+  var selectedLat = null;
+  var selectedLng = null;
+  var marker;
+
+  map.on('click', function(e) {
+    selectedLat = e.latlng.lat;
+    selectedLng = e.latlng.lng;
+
+    if (marker) {
+      map.removeLayer(marker);
+    }
+
+    marker = L.marker([selectedLat, selectedLng]).addTo(map);
+  });
+
+  function sendLocation() {
+  if (selectedLat === null) {
+    alert("Байршил сонгоно уу");
+    return;
+  }
+
+  // FlutterFlow로 전달 (URL 변경 대신)
+  window.location.href = 
+    "flutterflow://map?lat=" + selectedLat + "&lng=" + selectedLng;
+}
+</script>
+
+</body>
+</html> 
